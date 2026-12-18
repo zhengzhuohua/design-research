@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 — 2026-12-18
+
+- Default to hotlinked images (`<img src="https://...">` pointing at the official/public source) instead of downloading a local copy, to keep dossiers small and always traceable to their real source.
+- Required at least one image near every major claim it illustrates, not only in the hero, so the text and the visual evidence reinforce each other as the reader goes.
+- Updated `SKILL.md`'s Visual Evidence rules and `references/html-blueprint.md`'s Visual Evidence Rules accordingly.
+
 ## 0.4.0 — 2026-12-18
 
 - Added a second, explicitly labeled commentary layer on top of the existing evidence layer: a project can now be read for the design philosophy/theoretical tradition it exemplifies or argues against, with named critics and disputed readings presented side by side.

@@ -2,7 +2,7 @@
 name: design-research
 description: Research an architecture project from brief and constraints through design development, construction, and post-occupancy evidence, then produce a visual HTML dossier that pairs sourced evidence with critical and philosophical commentary so a reader learns how to design, not just what was built. Use for project pages, case studies, design-method analysis, and critical commentary on architectural theory; not for simple architecture trivia or one-off image searches.
 metadata:
-  version: "0.4.0"
+  version: "0.4.1"
   short-description: Evidence-based HTML dossiers with critical/philosophical commentary for learning architectural design
 ---
 
@@ -80,7 +80,8 @@ Read [references/design-theory-glossary.md](references/design-theory-glossary.md
 Architecture project pages must show drawings and built evidence, not only explanatory prose.
 
 - Prefer official project galleries for concept diagrams, sections, plans, and construction photos.
-- Download selected public images into the project asset folder when local/offline viewing is useful.
+- Default to **hotlinking** images directly from their official/public source (`<img src="https://...">`) rather than downloading a local copy — this keeps the dossier small and always traceable to its real source. Only download and host a local copy when the user asks for one or the source is known to be unstable.
+- Place at least one image near every major claim it illustrates, not only in the hero, so the reader builds a visual counterpart to the text as they read instead of hunting a separate gallery afterward.
 - Keep each image with its source page, caption, and copyright/credit note.
 - Use original sketches, process diagrams, sections, and plans only when the project team has genuinely published them. Preserve their original order and attribution; never use a redraw in their place.
 - If the original process material does not exist publicly, show official built photographs or other verified evidence and describe only what they document. Do not fabricate a diagram sequence to make the page look methodologically complete.

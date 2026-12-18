@@ -54,7 +54,7 @@ Each major research stage should include at least one of:
 - operational or post-occupancy photograph;
 - structured comparison table or timeline.
 
-Do not let a long page become text-only.
+Do not let a long page become text-only. Prefer **hotlinked images** (`<img src="https://...">` pointing straight at the official/public source, e.g. the architect's own gallery, a professional media outlet, or a correctly credited Wikimedia Commons file) over downloading and hosting a local copy: a hotlink keeps the page small, always points back to its real source, and is the default unless the user asks for a local copy or the source is unstable. Place at least one image near every major claim it supports — not only in the hero — so a reader builds a mental image alongside the text instead of reading a wall of prose and checking a gallery separately afterward. Keep the same caption/credit/source-link discipline as a downloaded image (see Evidence and Drawings rules in `evidence-policy.md`).
 
 ### Massing sequence — conditional, original artifacts only
 
