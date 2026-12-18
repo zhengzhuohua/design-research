@@ -1,0 +1,46 @@
+# Changelog
+
+## 0.4.0 — 2026-12-18
+
+- Added a second, explicitly labeled commentary layer on top of the existing evidence layer: a project can now be read for the design philosophy/theoretical tradition it exemplifies or argues against, with named critics and disputed readings presented side by side.
+- Added a seventh research question ("Position") to the core research sequence and the six-question matrix, now a seven-row matrix in `references/research-framework.md`.
+- Added `references/critical-commentary-policy.md`: rules for distinguishing a cited critic's voice from the dossier's own reading, naming theoretical positions precisely, requiring every evaluative claim to cite the evidence it is read against, and presenting critical disputes without silently picking a winner.
+- Added `references/design-theory-glossary.md`: short working definitions of ten architectural theory positions (functionalism, formalism, critical regionalism, phenomenology, typology, Brutalism, high-tech, post-critical practice, parametricism, New Urbanism, deconstructivism) with evidence cues and a reference voice each.
+- Renumbered dossier sections `07`–`10` to `07`–`11`: `07` is now Critical & philosophical reading (new), `08` is Design lessons (renamed from Methodology synthesis and redefined as falsifiable teaching cards — principle, evidence, self-check question, falsification condition, counter-example), `09` Actors, `10` Data notes, `11` Sources. Applied the renumbering to `SKILL.md`, `references/html-blueprint.md`, and `references/research-framework.md`.
+- Added two new HTML components to `references/html-blueprint.md`: a "theory dialogue" two-column panel for presenting a real critical dispute with evidence on both sides, and a "teaching card" component for section `08`.
+- Added one QA check: section `07` must carry no evaluative claim without a citation to the evidence it is read against.
+- Evidence discipline from 0.3.1 (evidence-before-narrative, stated intent vs. documented outcome vs. analyst synthesis, no invented process) is unchanged and remains the foundation the commentary layer is built on.
+
+## 0.3.1 — 2026-12-18
+
+- Established “evidence before narrative”: section `03` may report only documented concept/form decisions and must not invent a step-by-step massing or form-generation story when no dated design record exists.
+- Distinguished stated intent, documented outcome, and analyst synthesis across `SKILL.md`, the evidence policy, research framework, and dossier architecture.
+- Withdrew permission to use labelled “editorial diagrams” as substitutes for missing sketches or process steps; such diagrams may now clarify only relationships already explicit in evidence.
+- Replaced the template's forced six-frame massing sequence with a conditional placeholder and documented evidence-based alternatives: concept/evidence correspondence, programme and circulation, section–ground relationship, material expression, or selection history.
+- Clarified that transferable-method cards are the researcher's extraction and must not be attributed to the original team as its actual procedure.
+
+## 0.3.0 — 2026-12-18
+
+- Made the dossier architecture case-independent: added `references/dossier-architecture.md` as the normative section contract and pointed the production workflow at the skill's own template and contract.
+- Forbade using another project's finished HTML as the structural source; completed dossiers are regression tests, not templates.
+- Documented the ten-section reading sequence together with each section's purpose, required components, evidence gate, and failure mode.
+- Extended the skill validator to require the dossier-architecture reference.
+
+## 0.2.0 — 2026-12-18
+
+- Added the reversible “补充链接 / editable sources” add-on for section `10 Sources`: manually add any URL with optional title and note, delete entries, copy the list as Markdown, and persist additions in `localStorage` under `dr-sources:<data-page-id>`.
+- Shipped the add-on as `assets/sources-addon.html` and embedded it in `assets/project-template.html`; numbered evidence sources and inline citations stay unchanged.
+- Added the directory integration workflow: accept any link or free text, infer firm and project names as editable guesses, generate a firm section and project card in place, and open or download a labelled research skeleton with sections `00–10`, the supplied link as `src-1`, the add-on, and a copyable `$design-research` prompt.
+- Updated `references/html-blueprint.md` with rules for user-added links and generated skeletons.
+- Extended validators to require the editable-sources add-on in finished pages and in the skill package.
+- Fixed the page validator so a `figcaption` placed after its image (the normal HTML order) counts as a caption, and accepted the legacy section ids used by the CopenHill page (`construction`, `feedback`, `roles`, `numbers`).
+- Fixed relative-path resolution in the project-page validator on Python 3.14.
+
+## 0.1.0 — 2026-12-18
+
+- Created the initial `Design Research` skill from the CopenHill project workflow.
+- Added the six-question research sequence: problem, constraints, form, systems, delivery, and performance.
+- Added methodology synthesis as a required output rather than a descriptive conclusion.
+- Added primary-source, language/version, uncertainty, and image-attribution rules.
+- Added a generic HTML dossier template with research framework, original-diagram sequence, section drawing, photo evidence, data notes, and source ledger.
+- Added project scaffolding and validation scripts.

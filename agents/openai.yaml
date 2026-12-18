@@ -1,0 +1,7 @@
+interface:
+  display_name: "Design Research"
+  short_description: "Evidence-based HTML dossiers for architecture projects"
+  brand_color: "#D43D1F"
+  default_prompt: "Use $design-research to research this architecture project and generate a visual, evidence-based HTML dossier."
+policy:
+  allow_implicit_invocation: true

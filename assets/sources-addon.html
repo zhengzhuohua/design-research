@@ -1,0 +1,147 @@
+<!--
+  Design Research · editable sources add-on (progressive enhancement)
+  Paste this fragment inside the #sources section of a dossier page.
+  The host page must provide: --ink, --muted, --line, --paper, --chip, --blue
+  and --firm (fallback: --accent).
+  Added links are stored in localStorage under "dr-sources:<data-page-id>".
+  Without JavaScript the page and its numbered evidence sources still work.
+-->
+<style id="dr-source-addon-css">
+.dr-addon{margin-top:20px;border-top:1px dashed var(--line);padding-top:14px}
+.dr-addon-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.dr-addon-title{font-size:13px;font-weight:800;color:var(--ink);letter-spacing:.02em}
+.dr-addon-hint{font-size:12px;color:var(--muted);margin:4px 0 0}
+.dr-addon-actions{display:flex;gap:8px;flex-wrap:wrap}
+.dr-addon button{font:inherit;cursor:pointer}
+.dr-addon .btn-add,.dr-addon .btn-save{background:var(--firm,var(--accent));border:1px solid var(--firm,var(--accent));color:#fff;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.dr-addon .btn-ghost{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:600}
+.dr-addon .btn-ghost:hover,.dr-addon .btn-add:hover,.dr-addon .btn-save:hover{border-color:var(--firm,var(--accent))}
+.dr-addon-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.dr-addon-item{background:var(--soft,var(--chip));border:1px solid var(--line);border-radius:10px;padding:10px 12px;display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.dr-addon-item a{color:var(--blue);font-weight:700;text-decoration:none;font-size:13.5px;word-break:break-word}
+.dr-addon-item a:hover{text-decoration:underline}
+.dr-addon-meta{display:block;color:var(--muted);font-size:12px;margin-top:2px;word-break:break-word}
+.dr-addon-item .btn-rm{flex-shrink:0;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:3px 9px;font-size:12px}
+.dr-addon-item .btn-rm:hover{border-color:var(--firm,var(--accent));color:var(--firm,var(--accent))}
+.dr-addon-empty{color:var(--muted);font-size:12.5px;margin:10px 0 0}
+.dr-addon-form{display:none;margin-top:12px;background:var(--soft,var(--chip));border:1px solid var(--line);border-radius:11px;padding:13px 14px}
+.dr-addon-form.open{display:block}
+.dr-addon-form label{display:block;font-size:12px;font-weight:700;color:var(--ink);margin:0 0 8px}
+.dr-addon-form input{display:block;width:100%;margin-top:3px;font:inherit;font-size:13px;font-weight:400;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px}
+.dr-addon-form input:focus{outline:2px solid var(--firm,var(--accent));outline-offset:1px}
+.dr-addon-form-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.dr-addon-msg{font-size:12px;color:var(--muted);margin:6px 0 0;min-height:1.2em}
+.dr-addon-msg.err{color:var(--warn,var(--firm,var(--accent)))}
+@media (max-width:640px){.dr-addon-item{flex-direction:column}.dr-addon-item .btn-rm{align-self:flex-end}}
+@media print{.dr-addon-actions,.dr-addon-form{display:none!important}}
+</style>
+<div class="dr-addon" id="drSourceAddon" data-page-id="">
+  <div class="dr-addon-head">
+    <div>
+      <div class="dr-addon-title">补充链接</div>
+      <p class="dr-addon-hint">手动添加任何与项目相关的链接（报道、图纸、视频、访谈、数据库）。仅保存在当前浏览器，不改变上方编号来源。</p>
+    </div>
+    <div class="dr-addon-actions">
+      <button type="button" class="btn-ghost" id="drAddonCopy">复制全部</button>
+      <button type="button" class="btn-add" id="drAddonOpen">＋ 添加链接</button>
+    </div>
+  </div>
+  <p class="dr-addon-empty" id="drAddonEmpty">还没有补充链接。</p>
+  <ul class="dr-addon-list" id="drAddonList" aria-live="polite"></ul>
+  <form class="dr-addon-form" id="drAddonForm" novalidate>
+    <label>链接 URL *
+      <input type="text" id="drAddonUrl" name="url" inputmode="url" autocomplete="off" placeholder="https://...">
+    </label>
+    <label>标题（选填，留空则使用域名）
+      <input type="text" id="drAddonTitle" name="title" maxlength="140" autocomplete="off" placeholder="例如：Dezeen｜项目施工过程报道">
+    </label>
+    <label>说明（选填）
+      <input type="text" id="drAddonNote" name="note" maxlength="240" autocomplete="off" placeholder="例如：英文；2024-05；含结构节点照片">
+    </label>
+    <div class="dr-addon-form-actions">
+      <button type="button" class="btn-ghost" id="drAddonCancel">取消</button>
+      <button type="submit" class="btn-save">保存链接</button>
+    </div>
+    <p class="dr-addon-msg" id="drAddonMsg" role="status"></p>
+  </form>
+</div>
+<script>
+(function(){
+  var root = document.getElementById('drSourceAddon');
+  if(!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready','1');
+  var pageId = root.getAttribute('data-page-id') || (location.pathname.split('/').pop() || 'index');
+  var KEY = 'dr-sources:' + pageId;
+  var memory = [];
+  function load(){
+    try { var raw = localStorage.getItem(KEY); if(raw){ var arr = JSON.parse(raw); if(Array.isArray(arr)) return arr; } } catch(e){}
+    return memory;
+  }
+  function save(list){ memory = list; try { localStorage.setItem(KEY, JSON.stringify(list)); } catch(e){} }
+  function uid(){ return 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+  function normalizeUrl(raw){
+    var v = String(raw || '').trim();
+    if(!v) return null;
+    if(!/^[a-z][a-z0-9+.-]*:/i.test(v)) v = 'https://' + v;
+    try { var u = new URL(v); if(u.protocol !== 'http:' && u.protocol !== 'https:') return null; return u.href; } catch(e){ return null; }
+  }
+  function hostOf(url){ try { return new URL(url).hostname.replace(/^www\./,''); } catch(e){ return url; } }
+  var listEl = document.getElementById('drAddonList');
+  var emptyEl = document.getElementById('drAddonEmpty');
+  var form = document.getElementById('drAddonForm');
+  var urlEl = document.getElementById('drAddonUrl');
+  var titleEl = document.getElementById('drAddonTitle');
+  var noteEl = document.getElementById('drAddonNote');
+  var msgEl = document.getElementById('drAddonMsg');
+  var items = load();
+  function msg(text, isErr){ msgEl.textContent = text || ''; msgEl.className = 'dr-addon-msg' + (isErr ? ' err' : ''); }
+  function render(){
+    listEl.innerHTML = '';
+    emptyEl.hidden = items.length > 0;
+    items.forEach(function(item){
+      var li = document.createElement('li');
+      li.className = 'dr-addon-item';
+      var box = document.createElement('div');
+      var a = document.createElement('a');
+      a.href = item.url; a.target = '_blank'; a.rel = 'noopener';
+      a.textContent = item.title || hostOf(item.url);
+      var meta = document.createElement('span');
+      meta.className = 'dr-addon-meta';
+      meta.textContent = hostOf(item.url) + (item.note ? ' · ' + item.note : '') + ' · 添加于 ' + String(item.addedAt || '').slice(0,10);
+      box.appendChild(a); box.appendChild(meta);
+      var rm = document.createElement('button');
+      rm.type = 'button'; rm.className = 'btn-rm'; rm.textContent = '删除';
+      rm.addEventListener('click', function(){
+        items = items.filter(function(x){ return x.id !== item.id; });
+        save(items); render();
+      });
+      li.appendChild(box); li.appendChild(rm);
+      listEl.appendChild(li);
+    });
+  }
+  document.getElementById('drAddonOpen').addEventListener('click', function(){
+    form.classList.add('open'); msg(''); urlEl.focus();
+  });
+  document.getElementById('drAddonCancel').addEventListener('click', function(){
+    form.classList.remove('open'); form.reset(); msg('');
+  });
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var url = normalizeUrl(urlEl.value);
+    if(!url){ msg('请输入有效的 http/https 链接。', true); urlEl.focus(); return; }
+    items.push({ id: uid(), url: url, title: titleEl.value.trim(), note: noteEl.value.trim(), addedAt: new Date().toISOString() });
+    save(items); render(); form.reset(); form.classList.remove('open'); msg('');
+  });
+  document.getElementById('drAddonCopy').addEventListener('click', function(){
+    if(!items.length){ return; }
+    var text = items.map(function(x){ return '- [' + (x.title || hostOf(x.url)) + '](' + x.url + ')' + (x.note ? ' — ' + x.note : ''); }).join('\n');
+    function fallback(){
+      var ta = document.createElement('textarea'); ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch(e){}
+      document.body.removeChild(ta);
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).catch(fallback); } else { fallback(); }
+  });
+  render();
+})();
+</script>
