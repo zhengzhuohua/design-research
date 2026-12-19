@@ -7,8 +7,9 @@
 <link rel="icon" href="data:,">
 <title>{{TITLE}} · 项目研究 · Design Research</title>
 <style>
-:root{--bg:#f2f2ef;--paper:#fff;--ink:#16181a;--muted:#5c6167;--line:#d8d8d2;--chip:#e9e9e4;--soft:#f7f6f2;--accent:#d43d1f;--blue:#1d4e89;--good:#0e6b62;--warn:#9a5b0a;--firm:#d43d1f}
-@media (prefers-color-scheme:dark){:root{--bg:#111315;--paper:#1a1d20;--ink:#f0efe9;--muted:#a7adb5;--line:#33383e;--chip:#262b30;--soft:#202428;--accent:#ff6a4d;--blue:#7fb0e8;--good:#3ec2b2;--warn:#e0a456;--firm:#ff6a4d}}
+:root{--bg:#ffffff;--paper:#fff;--ink:#111111;--muted:#6b6b6b;--line:#e3e3e3;--chip:#f2f2f2;--soft:#fafafa;--accent:#111111;--blue:#111111;--good:#444444;--warn:#666666;--firm:var(--firm-tone);--firm-tone:#111111}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0e0e;--paper:#161616;--ink:#f2f2f2;--muted:#9a9a9a;--line:#2e2e2e;--chip:#222222;--soft:#1a1a1a;--accent:#f2f2f2;--blue:#e6e6e6;--good:#d0d0d0;--warn:#b0b0b0;--firm:var(--firm-tone);--firm-tone:#f2f2f2}}
+:root[data-theme="dark"]{--bg:#0e0e0e;--paper:#161616;--ink:#f2f2f2;--muted:#9a9a9a;--line:#2e2e2e;--chip:#222222;--soft:#1a1a1a;--accent:#f2f2f2;--blue:#e6e6e6;--good:#d0d0d0;--warn:#b0b0b0;--firm:var(--firm-tone);--firm-tone:#f2f2f2}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
@@ -24,7 +25,7 @@ h1,h2,h3{line-height:1.2}
 .metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:20px 0}.metric{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:13px 14px}.metric b{display:block;font-size:21px;color:var(--firm)}.metric span{display:block;font-size:12px;color:var(--muted);margin-top:5px}
 .note{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:13.5px;color:var(--muted)}
 .hero-media,.visual-figure,.mass-card{background:var(--soft);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
-.hero-media>a,.visual-figure>a,.mass-card>a{display:block;background:#fff}
+.hero-media>a,.visual-figure>a,.mass-card>a{display:block;background:var(--paper)}
 .hero-media img,.visual-figure img,.mass-card img{display:block;width:100%;height:auto}
 .hero-media img{max-height:620px;object-fit:cover}.hero-media figcaption,.visual-figure figcaption,.mass-card figcaption{padding:11px 14px;font-size:12.5px;color:var(--muted)}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:20px;align-items:start}
@@ -65,11 +66,33 @@ footer{margin:44px 0 0;border-top:2px solid var(--ink);padding:20px 0 42px;color
 @media (max-width:1050px){.metrics{grid-template-columns:repeat(3,1fr)}.layout{grid-template-columns:1fr}.side{position:static;order:-1}.side-card:first-child{display:none}.mass-grid,.figure-gallery,.method-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:720px){.metrics,.grid-2,.grid-3,.research-chain,.method-grid,.mass-grid,.figure-gallery{grid-template-columns:1fr}.panel{padding:20px 18px}.matrix{display:block;overflow-x:auto}}
 @media print{.topbar,.side,.pager{display:none}.wrap{max-width:none;padding:0}.layout{display:block}.panel{break-inside:avoid}}
+
+.theme-toggle{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:600;line-height:1.4}
+.theme-toggle:hover{border-color:var(--ink)}
+.theme-toggle::before{content:"☾ 夜间"}
+:root[data-theme="dark"] .theme-toggle::before{content:"☀ 日间"}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-toggle::before{content:"☀ 日间"}}
 </style>
+<script>
+(function(){
+  try { var t = localStorage.getItem('dr-theme'); if(t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t); } catch(e){}
+  document.addEventListener('click', function(e){
+    var b = e.target.closest && e.target.closest('#themeToggle'); if(!b) return;
+    var root = document.documentElement, cur = root.getAttribute('data-theme');
+    var mq = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var isDark = cur === 'dark' || (!cur && mq);
+    var next = isDark ? 'light' : 'dark';
+    try { localStorage.setItem('dr-theme', next); } catch(e){}
+    root.setAttribute('data-theme', next);
+  });
+})();
+</script>
 </head>
 <body>
 <div class="wrap">
-  <nav class="topbar"><a href="../建筑设计资源目录.html">← 返回资源目录</a><span class="crumb">{{FIRM}} · {{TYPE}}</span></nav>
+  <nav class="topbar"><a href="../建筑设计资源目录.html">← 返回资源目录</a><span class="crumb">{{FIRM}} · {{TYPE}}</span>
+    <button type="button" class="theme-toggle" id="themeToggle" aria-label="切换深色 / 浅色模式" title="切换深色 / 浅色模式"></button>
+  </nav>
   <header class="hero">
     <div class="eyebrow">{{FIRM}} · Design Research Dossier</div>
     <h1>{{TITLE}}<span style="display:block;font-size:.45em;color:var(--muted);margin-top:6px">项目研究与设计方法论档案</span></h1>
@@ -212,7 +235,7 @@ footer{margin:44px 0 0;border-top:2px solid var(--ink);padding:20px 0 42px;color
 .dr-addon-hint{font-size:12px;color:var(--muted);margin:4px 0 0}
 .dr-addon-actions{display:flex;gap:8px;flex-wrap:wrap}
 .dr-addon button{font:inherit;cursor:pointer}
-.dr-addon .btn-add,.dr-addon .btn-save{background:var(--firm,var(--accent));border:1px solid var(--firm,var(--accent));color:#fff;border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:700}
+.dr-addon .btn-add,.dr-addon .btn-save{background:var(--firm,var(--accent));border:1px solid var(--firm,var(--accent));color:var(--paper);border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:700}
 .dr-addon .btn-ghost{background:var(--chip);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:6px 12px;font-size:12.5px;font-weight:600}
 .dr-addon .btn-ghost:hover,.dr-addon .btn-add:hover,.dr-addon .btn-save:hover{border-color:var(--firm,var(--accent))}
 .dr-addon-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
@@ -233,6 +256,12 @@ footer{margin:44px 0 0;border-top:2px solid var(--ink);padding:20px 0 42px;color
 .dr-addon-msg.err{color:var(--warn,var(--firm,var(--accent)))}
 @media (max-width:640px){.dr-addon-item{flex-direction:column}.dr-addon-item .btn-rm{align-self:flex-end}}
 @media print{.dr-addon-actions,.dr-addon-form{display:none!important}}
+
+.theme-toggle{font:inherit;font-size:12.5px;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 12px;font-weight:600;line-height:1.4}
+.theme-toggle:hover{border-color:var(--ink)}
+.theme-toggle::before{content:"☾ 夜间"}
+:root[data-theme="dark"] .theme-toggle::before{content:"☀ 日间"}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-toggle::before{content:"☀ 日间"}}
 </style>
 <div class="dr-addon" id="drSourceAddon" data-page-id="">
   <div class="dr-addon-head">

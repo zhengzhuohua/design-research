@@ -28,6 +28,7 @@ Before writing, create a source ledger with at least:
 - access date;
 - claims supported;
 - limitations.
+- access method or blocked status (direct fetch, Wayback snapshot date, authorised republication, paywall).
 
 Tag each important claim in the draft with one of:
 

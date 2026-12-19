@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.4.7 — 2026-12-19
+
+- Codified duplicate-aware directory additions in `SKILL.md`: projects are checked globally by canonical URL and valid name before writing, static cards retain or derive official-URL aliases, firms match by normalized name, known aliases/domains, and official website hostname, and new projects append to existing static or dynamic sections unless both project and firm are new.
+- Required linked records for static firms to remain separate from genuinely new firms and counts to avoid double-counting.
+
+## 0.4.6 — 2026-12-19
+
+- Clarified the four verifiable result groups, the six evidence questions plus an independent critical-position layer, and the human decision gate in `SKILL.md`.
+- Updated the catalogue's future-generation protocol and duplicate-aware additions: static and dynamic projects are checked globally, new projects can attach to existing static firms, and linked records persist separately from newly created firms.
+
+
+
+- Restyled the project-page interface (and the resource catalogue) to a pure-white background with a black / white / grey palette: colour accents and per-firm hues are replaced by a single `--firm-tone` token (`#111111` light, `#f2f2f2` dark); `color:#fff` on firm/accent backgrounds now uses `var(--paper)` so contrast holds in both themes.
+- Added a manual dark-mode toggle (`.theme-toggle` / `#themeToggle`, "☾ 夜间" ↔ "☀ 日间") to `assets/project-template.html` and the catalogue: theme is stored in `localStorage` under `dr-theme`, defaults to the OS `prefers-color-scheme`, and both the media query (`:root:not([data-theme="light"])`) and `[data-theme="dark"]` apply the dark tokens.
+- Updated `assets/sources-addon.html` button text colour to `var(--paper)`.
+
+## 0.4.4 — 2026-12-19
+
+- Added `references/evidence-policy.md` → “Retrieval and Access (blocked, gated, or bot-protected sources)”: how to recognise a bot challenge (Cloudflare “Just a moment…” shell returned with HTTP 200, bare 403/429/503) versus a 404 or paywall; a five-step retrieval ladder (browser UA → Wayback availability/CDX → authorised republication → independent professional cross-check → browser rendering); and the rule that the original URL stays canonical and stays in the source list because a scraper block does not stop a human reader. No CAPTCHA, challenge, or paywall bypass.
+- Added a pointer bullet in `SKILL.md`’s Evidence Rules and an “access method or blocked status” field in `references/research-framework.md`’s Evidence Ledger.
+
+## 0.4.3 — 2026-12-19
+
+- Skill package validated as stable and complete; no functional changes from 0.4.2. Version bump marks the framework, template, references, and validation scripts as production-ready for research use. All required files present, template contains all 12 section anchors, editable-sources add-on embedded, and both validators pass.
+
 ## 0.4.2 — 2026-12-19
 
 - When no massing/process diagram is public, section `03` must still cover the envelope/façade system's own documented concept (what the skin is made of, how its pattern/module/geometry was generated, what performance or cultural reference drove it) — promoted from one optional substitute topic among several to a required fallback, since an envelope's rationale is documented far more often than a massing sequence.
