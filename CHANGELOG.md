@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.11 — 2026-12-19
+
+- Made the firm-signature evidence completeness audit a mandatory pre-draft artifact and an `evidence-reviewed` gate, with expected artifact classes, official media inventory, search paths, and explicit gaps.
+- Required the directory's firm and project AI prompts to carry the audit before section `03` is written.
+
 ## 0.4.10 — 2026-12-19
 
 - Added a firm-signature evidence completeness audit and reference so a project page cannot stop at hero photographs when the architect, client, engineer, or other primary source has published diagrams, models, plans, sections, or construction evidence.
