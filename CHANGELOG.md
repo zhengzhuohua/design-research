@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.10 — 2026-12-19
+
+- Added a firm-signature evidence completeness audit and reference so a project page cannot stop at hero photographs when the architect, client, engineer, or other primary source has published diagrams, models, plans, sections, or construction evidence.
+- Required full enumeration of official media galleries and embedded page data, including hidden carousel slides, before accepting a photo-only record.
+- Added a coverage ledger and evidence-reviewed gate that records expected artifact classes, search paths, and “not found” gaps without fabricating missing design steps.
+
 ## 0.4.9 — 2026-12-19
 
 - Added an explicit image-storage mode: project pages default to `data-image-storage="remote"` and may opt into `data-image-storage="local-assets"` when the user chooses local copies under `assets/<project-slug>/`.

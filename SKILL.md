@@ -2,7 +2,7 @@
 name: design-research
 description: A model-independent protocol for researching an architecture project from brief and constraints through design development, construction, and post-occupancy evidence, then producing a visual HTML dossier that separates sourced evidence from critical commentary and human design decisions. Use for project pages, case studies, design-method analysis, and architectural theory; not for simple architecture trivia or one-off image searches.
 metadata:
-  version: "0.4.9"
+  version: "0.4.10"
   short-description: Model-independent, evidence-based HTML dossiers for learning architectural design
   image-storage: "remote"
 ---
@@ -97,6 +97,7 @@ Read [references/design-theory-glossary.md](references/design-theory-glossary.md
 Architecture project pages must show drawings and built evidence, not only explanatory prose.
 
 - Prefer official project galleries for concept diagrams, sections, plans, and construction photos.
+- Before accepting a photo-only record, run the firm-signature evidence completeness audit in [references/firm-evidence-completeness.md](references/firm-evidence-completeness.md). Enumerate the full official media gallery or embedded project data rather than only the first visible image or carousel slide; check the artifact types the firm, project type, client, and collaborators are known to publish, and record the search path for any expected artifact that is missing.
 - Default to `data-image-storage="remote"` on the page body. In remote mode, every project-page image must use a direct, traceable `http(s)://` URL from an official or public source (`<img src="https://...">`); do not download images into `assets/<project-slug>/` or embed image binaries in the page. If a source is unstable, choose another traceable official/public URL or record the visual-evidence gap.
 - A page may opt into `data-image-storage="local-assets"` when the user chooses local storage. In that mode, download the verified remote images into `assets/<project-slug>/`, reference those local files from the page, and keep the original source URL, caption, and copyright/credit note for every image. Never mix modes silently: the page tag is the source of truth.
 - Place at least one image near every major claim it illustrates, not only in the hero, so the reader builds a visual counterpart to the text as they read instead of hunting a separate gallery afterward.
@@ -136,9 +137,9 @@ When the project belongs to a resource directory, or when the user supplies only
 ## Production Workflow
 
 1. **Define the project and output path.** Confirm the project title, firm, location, year, project type, output folder, current research status, and whether the page belongs to an existing directory.
-2. **Collect sources before drafting.** Build a source ledger and identify missing evidence, access restrictions, and conflicting versions.
+2. **Collect sources before drafting.** Build a source ledger, run the firm-signature evidence completeness audit in [references/firm-evidence-completeness.md](references/firm-evidence-completeness.md), enumerate all official project media (including diagrams, models, plans, sections, and hidden carousel slides), and identify missing evidence, access restrictions, and conflicting versions.
 3. **Map documented decisions and evidence gaps.** Draft the six-question matrix before writing; mark each claimed link as stated intent, documented outcome, or analyst inference, and list process stages that no public source records.
-4. **Select visual evidence.** Gather official diagrams, sections, plans, and photographs only where they exist. Use traceable remote official/public URLs by default and do not create a local image asset folder. Only when the user selects `--image-storage local-assets` / `data-image-storage="local-assets"`, download the verified images into `assets/<project-slug>/` and reference the local copies. If a source is unstable, replace it with another verified remote source or record the missing evidence. If only built imagery exists, select it without inventing missing process drawings.
+4. **Select visual evidence.** Gather official diagrams, models, sections, plans, and photographs only where they exist, following the completeness audit rather than a photo-first selection habit. Use traceable remote official/public URLs by default and do not create a local image asset folder. Only when the user selects `--image-storage local-assets` / `data-image-storage="local-assets"`, download the verified images into `assets/<project-slug>/` and reference the local copies. If a source is unstable, replace it with another verified remote source or record the missing evidence. If only built imagery exists after the audit, select it without inventing missing process drawings.
 5. **Scaffold from the canonical structure.** Use [assets/project-template.html](assets/project-template.html) or run `scripts/new_project.py`; the case-independent section contract is [references/dossier-architecture.md](references/dossier-architecture.md). Do not open another project's finished HTML to recover layout or structure. If a reusable block is missing, add it to the template and blueprint first, then use it here.
 6. **Write and fill the page.** Keep the research sequence, cite claims, replace every placeholder with project-specific evidence, and preserve an explicit status until a person has reviewed the page.
 7. **Add critical reading and teaching material.** Name the theoretical position, distinguish cited voices from this dossier's reading, and write up to six evidence-backed teaching cards with self-check and falsification conditions. Do not pad the set or attribute analyst synthesis to the original team.
