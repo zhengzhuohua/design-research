@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.1 addendum — 2026-12-19
+
+- Added a "Shanshui City (山水城市)" entry to `references/design-theory-glossary.md`, extended from the Shenzhen Bay Culture Square case per the glossary's own self-extension rule.
+
 ## 0.4.1 — 2026-12-18
 
 - Default to hotlinked images (`<img src="https://...">` pointing at the official/public source) instead of downloading a local copy, to keep dossiers small and always traceable to their real source.

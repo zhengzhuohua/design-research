@@ -95,6 +95,10 @@ studies, mixed-use programming claims, explicit rejection of suburban zoning
 patterns. Reference voice: Andrés Duany & Elizabeth Plater-Zyberk; Congress
 for the New Urbanism charter.
 
+## Shanshui City (山水城市)
+
+A built-environment manifesto, authored by Ma Yansong (MAD Architects) in his 2015 book *Shanshui City*, that reads contemporary Chinese urbanism through the lens of classical Chinese landscape painting ("shanshui," literally "mountain-water"): cities should be built for "people and nature" rather than "capital and power," dissolving the boundary between the built and the natural rather than treating landscape as decoration applied to a conventional building. Look for: dispersed/eroded massing read as geological or landscape form, an explicit rejection of monumentality/single dramatic entrances, roofs or ground planes designed as continuous public landscape, and the architect's own framing in terms of nature, surrealness, or escape from modern reality. Reference voice: Ma Yansong, *Shanshui City* (Lars Müller Publishers, 2015); critical assessment: Julian Worrall, "Of Mountains and Water: Ma Yansong's Shanshui City," *Icon* (2017), which warns that under commercial production pressure the landscape metaphor risks collapsing into "merely a superficial formal effect in which the natural is conflated with the curvilinear."
+
 ## Deconstructivism
 
 Visually fractures or destabilizes conventional architectural order
