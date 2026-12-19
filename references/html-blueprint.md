@@ -54,6 +54,8 @@ Each major research stage should include at least one of:
 - operational or post-occupancy photograph;
 - structured comparison table or timeline.
 
+Treat "at least one" as a floor, not a target. Section `03` (Concept and form) and section `06` (Performance) are the most visually dependent stages — a reader cannot evaluate an envelope concept or a built/post-occupancy claim from prose alone. Aim for two or more sourced images in each of these two sections whenever the research turned up that many; a single hero image for the whole page is not enough visual evidence for a multi-claim dossier. When a stage genuinely has only one sourceable image, say so rather than padding with a repeat or an unrelated shot.
+
 Do not let a long page become text-only. Prefer **hotlinked images** (`<img src="https://...">` pointing straight at the official/public source, e.g. the architect's own gallery, a professional media outlet, or a correctly credited Wikimedia Commons file) over downloading and hosting a local copy: a hotlink keeps the page small, always points back to its real source, and is the default unless the user asks for a local copy or the source is unstable. Place at least one image near every major claim it supports — not only in the hero — so a reader builds a mental image alongside the text instead of reading a wall of prose and checking a gallery separately afterward. Keep the same caption/credit/source-link discipline as a downloaded image (see Evidence and Drawings rules in `evidence-policy.md`).
 
 ### Massing sequence — conditional, original artifacts only
@@ -71,6 +73,7 @@ If no such artifacts exist, do not populate the grid with redraws, invented step
 
 Keep section `03` but change its organizing subject. Useful evidence-based replacements:
 
+- **the envelope/façade system's own documented concept — cover this one whenever any source exists for it, not just when convenient.** What the skin is made of, how its pattern/module/geometry was generated (a parametric rule, a named geometric or cultural reference, a performance driver such as shading, structural action, or framed views), and what the sourced images show about it. A building's envelope concept is documented in official material far more often than its massing sequence is; treat it as the default anchor for section `03` when the massing sequence is missing, not as one option on a list to skip.
 - a sourced **concept map in prose or table**: what the architect/client explicitly said, what built evidence can be seen, and what cannot be inferred;
 - **spatial organisation**: public plaza, lobby, vertical circulation, gallery floors, theatres, library, and their documented relationships;
 - **section and ground**: what is lifted, enclosed, opened to light, or connected to landscape, using official photos/plans/sections;

@@ -59,10 +59,11 @@ If official process diagrams or other dated artifacts exist, show them in their 
 
 If they do not exist publicly, state that limit under the topic. Do not reconstruct a “first–then–finally” generation sequence from finished geometry, and do not draw schematic boxes to stand in for absent process evidence. Section `03` can instead be organized around documented themes that help the reader understand the form:
 
+- **the envelope/façade system's own documented concept — required whenever sourced, not optional.** Cover what the skin is made of, how its pattern, module, or geometry was generated (a parametric rule, a named geometric or cultural reference, a performance driver such as shading, structure, or views), and what the sourced images show about it. An envelope nearly always has *some* documented rationale even when no massing sequence exists; dropping this subject leaves section `03` thin.
 - explicit concept motifs and metaphors, quoted or closely paraphrased with attribution;
 - programme organisation and the relationship between rooms, public space, and circulation;
 - the section and ground relationship: what is lifted, enclosed, opened, or connected;
-- landscape, facade, structure, and material expression as documented outcomes;
+- landscape, structure, and material expression as documented outcomes beyond the envelope itself;
 - site constraints, selection history, or regulatory conditions that externally shaped the brief;
 - the user's actual spatial experience where attested by official descriptions or independent critics, clearly distinguished from design intent.
 

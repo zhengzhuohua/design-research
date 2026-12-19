@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2 — 2026-12-19
+
+- When no massing/process diagram is public, section `03` must still cover the envelope/façade system's own documented concept (what the skin is made of, how its pattern/module/geometry was generated, what performance or cultural reference drove it) — promoted from one optional substitute topic among several to a required fallback, since an envelope's rationale is documented far more often than a massing sequence.
+- Raised the visual-evidence floor: "at least one image per stage" is a minimum, not a target; sections `03` and `06` should carry two or more sourced images when the research found that many, since they are the stages readers can least evaluate from prose alone.
+- Updated `SKILL.md`'s Evidence Before Narrative rule, `references/research-framework.md` section 4, and `references/html-blueprint.md` sections on process-diagram absence and Visual Evidence Rules accordingly.
+
 ## 0.4.1 addendum — 2026-12-19
 
 - Added a "Shanshui City (山水城市)" entry to `references/design-theory-glossary.md`, extended from the Shenzhen Bay Culture Square case per the glossary's own self-extension rule.

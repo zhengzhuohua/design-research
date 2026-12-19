@@ -2,7 +2,7 @@
 name: design-research
 description: Research an architecture project from brief and constraints through design development, construction, and post-occupancy evidence, then produce a visual HTML dossier that pairs sourced evidence with critical and philosophical commentary so a reader learns how to design, not just what was built. Use for project pages, case studies, design-method analysis, and critical commentary on architectural theory; not for simple architecture trivia or one-off image searches.
 metadata:
-  version: "0.4.1"
+  version: "0.4.2"
   short-description: Evidence-based HTML dossiers with critical/philosophical commentary for learning architectural design
 ---
 
@@ -60,7 +60,7 @@ A plausible design story is not evidence. Apply these rules whenever a section w
 - Separate three voices: **(a) stated intent** — what the architect, client, or engineer says they sought; **(b) documented outcome** — what drawings, photographs, specifications, or post-occupancy evidence show; **(c) analyst synthesis** — relationships a researcher infers across the record. Label each; never turn (b) or (c) into (a).
 - When public sources contain no step-by-step design record, say so under the relevant topic and **omit the process narrative**. Never reverse-engineer finished geometry into numbered “first, then, finally” moves, and never present those moves as what the designers did.
 - Do not use an “editorial interpretation” label to authorize speculation. An editorial diagram is permitted only for a relationship that is already stated in sources or directly verifiable, such as a dated timeline, a documented organisation, or a measured comparison. It must not simulate missing sketches, massing steps, form-generation logic, or calculation workflow.
-- Missing process evidence does not remove section `03` from the dossier. Replace the unavailable chronology with other sourced subjects: explicit concept statements, programme and circulation organisation, public-space structure, landscape relationship, documented design constraints and material choices, competition or selection history, or built spatial experience tied to official imagery.
+- Missing process evidence does not remove section `03` from the dossier. Replace the unavailable chronology with other sourced subjects: explicit concept statements, programme and circulation organisation, public-space structure, landscape relationship, documented design constraints and material choices, competition or selection history, or built spatial experience tied to official imagery. **When a massing/process diagram is unavailable, still cover the envelope/façade system as its own documented concept** — what the skin is made of, how its pattern or module was generated (parametric logic, a named geometric or cultural reference, a performance driver such as shading/structure/views), and what sourced images show about it. This is a required fallback subject, not one optional item among many: an envelope has a documented rationale far more often than a massing sequence does, and dropping it leaves section `03` thin even when other substitute subjects are covered.
 - Add a transferable-method synthesis only as the analyst's extraction across evidence. Phrase it as a design question or tested lesson for future projects, not as a claim about the original team's internal method.
 
 ## Critical & Philosophical Commentary
