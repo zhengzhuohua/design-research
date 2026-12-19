@@ -42,12 +42,15 @@ class PageParser(HTMLParser):
         self.ids: set[str] = set()
         self.hrefs: list[str] = []
         self.images: list[dict] = []
+        self.image_storage: str | None = None
         self._figure_images: list[list[dict]] = []
         self._figure_has_caption: list[bool] = []
         self.figure_image_has_caption: list[bool] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         data = {key.lower(): value or "" for key, value in attrs}
+        if tag.lower() == "body":
+            self.image_storage = (data.get("data-image-storage") or "").strip().lower() or None
         if data.get("id"):
             self.ids.add(data["id"])
         if tag.lower() == "a" and "href" in data:
@@ -108,6 +111,7 @@ def main() -> int:
     text = page_path.read_text(encoding="utf-8")
     parser = PageParser()
     parser.feed(text)
+    image_storage = parser.image_storage or "remote"
 
     errors: list[str] = []
     warnings: list[str] = []
@@ -124,6 +128,11 @@ def main() -> int:
     addon_marker = 'id="drSourceAddon"'
     if addon_marker not in text:
         errors.append("Missing editable sources add-on in section 10 (id=drSourceAddon)")
+    if image_storage not in {"remote", "local-assets"}:
+        errors.append(
+            "Unsupported data-image-storage value: "
+            f"{image_storage!r}; use 'remote' or 'local-assets'"
+        )
 
     unresolved = sorted(set(re.findall(r"\{\{[A-Z0-9_]+\}\}", text)))
     if unresolved:
@@ -148,6 +157,7 @@ def main() -> int:
                 errors.append(f"Broken local link: {href}")
 
     remote_images = 0
+    local_images = 0
     for image in parser.images:
         src = image["src"]
         if not src:
@@ -157,15 +167,34 @@ def main() -> int:
             errors.append(f"Image missing alt text: {src}")
         if not image["has_caption"]:
             errors.append(f"Image is not inside a figure with figcaption: {src}")
-        if not is_remote_image(src):
-            errors.append(f"Image must use an http/https remote URL: {src}")
-            continue
-        remote_images += 1
+        if image_storage == "remote":
+            if not is_remote_image(src):
+                errors.append(f"Image must use an http/https remote URL in remote mode: {src}")
+                continue
+            remote_images += 1
+        else:
+            if is_remote_image(src):
+                errors.append(f"Image must use a local assets/ path in local-assets mode: {src}")
+                continue
+            target = (page_path.parent / src).resolve()
+            assets_root = (page_path.parent / "assets").resolve()
+            if assets_root not in target.parents:
+                errors.append(f"Local image must stay under assets/: {src}")
+                continue
+            if not target.exists():
+                errors.append(f"Broken local image: {src}")
+                continue
+            local_images += 1
 
-    if not args.allow_placeholders and remote_images < 3:
-        errors.append(
-            f"Expected at least 3 remote visual-evidence images, found {remote_images}"
-        )
+    if not args.allow_placeholders:
+        if image_storage == "remote" and remote_images < 3:
+            errors.append(
+                f"Expected at least 3 remote visual-evidence images, found {remote_images}"
+            )
+        elif image_storage == "local-assets" and local_images < 3:
+            errors.append(
+                f"Expected at least 3 local visual-evidence images, found {local_images}"
+            )
 
     source_ids = [identifier for identifier in parser.ids if identifier.startswith("src-")]
     if len(source_ids) < 3 and not args.allow_placeholders:
@@ -184,7 +213,9 @@ def main() -> int:
 
     print("VALIDATION PASSED")
     print(f"- Sections: {len(REQUIRED_SECTIONS)}")
+    print(f"- Image storage: {image_storage}")
     print(f"- Remote images: {remote_images}")
+    print(f"- Local images: {local_images}")
     print(f"- Sources: {len(source_ids)}")
     if warnings:
         for warning in warnings:

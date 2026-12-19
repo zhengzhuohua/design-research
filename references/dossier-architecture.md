@@ -62,7 +62,7 @@ The page is self-contained: inline CSS, no required JavaScript for reading, resp
 - **Technical evidence** in `04`: official drawings/sections preferred; construction photography may prove a system existed and how it was assembled, but not structural calculations.
 - **Delivery photographs** in `05` document construction state; captions describe only what is visibly verifiable.
 - **Post-occupancy photographs** in `06` document use, access, material condition or public life. A glossy hero rendering is not post-occupancy evidence.
-- Every image sits in a `<figure>` with non-empty `alt` and `<figcaption>` stating what it shows, its date/phase where known, credit/copyright, and source link. Use a traceable remote `http(s)://` official/public URL; do not store image binaries under a local `assets/` folder.
+- Every image sits in a `<figure>` with non-empty `alt` and `<figcaption>` stating what it shows, its date/phase where known, credit/copyright, and source link. The page body declares `data-image-storage="remote"` by default and uses traceable remote `http(s)://` official/public URLs. Only when the user selects `data-image-storage="local-assets"` may verified images be stored under `assets/<project-slug>/`; the original source link and credit must still be retained.
 
 ## 7. Citation and claim discipline
 

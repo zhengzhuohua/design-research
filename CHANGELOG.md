@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.9 — 2026-12-19
+
+- Added an explicit image-storage mode: project pages default to `data-image-storage="remote"` and may opt into `data-image-storage="local-assets"` when the user chooses local copies under `assets/<project-slug>/`.
+- Added `--image-storage {remote,local-assets}` to `new_project.py`, with `remote` as the default, and taught `validate_project_page.py` to enforce the selected mode.
+- Updated the template, blueprint, and dossier contract so local image assets are optional rather than prohibited, while remote links remain the default.
+
 ## 0.4.8 — 2026-12-19
 
 - Changed the visual-evidence policy to remote-only: every project-page image must use a traceable `http(s)://` official/public URL; local image copies under `assets/<project-slug>/` and embedded image binaries are no longer part of the deliverable.

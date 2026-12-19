@@ -41,6 +41,12 @@ def parse_args() -> argparse.Namespace:
         help="HTML template path",
     )
     parser.add_argument("--date", default=dt.date.today().isoformat(), help="Research date")
+    parser.add_argument(
+        "--image-storage",
+        choices=("remote", "local-assets"),
+        default="remote",
+        help="Image storage mode: remote URLs (default) or local assets under assets/<slug>/",
+    )
     parser.add_argument("--overwrite", action="store_true", help="Overwrite an existing page")
     return parser.parse_args()
 
@@ -64,6 +70,9 @@ def main() -> int:
 
     output_dir.mkdir(parents=True, exist_ok=True)
     page_path = output_dir / f"{slug}.html"
+    asset_dir = output_dir / "assets" / slug
+    if args.image_storage == "local-assets":
+        asset_dir.mkdir(parents=True, exist_ok=True)
 
     if page_path.exists() and not args.overwrite:
         print(f"Page already exists: {page_path}", file=sys.stderr)
@@ -78,6 +87,7 @@ def main() -> int:
         "YEAR": html.escape(args.year),
         "TYPE": html.escape(args.project_type),
         "SLUG": html.escape(slug),
+        "IMAGE_STORAGE": html.escape(args.image_storage),
         "DATE": html.escape(args.date),
     }
 
@@ -95,6 +105,8 @@ def main() -> int:
     page_path.write_text(template, encoding="utf-8")
 
     print(f"Created page: {page_path}")
+    if args.image_storage == "local-assets":
+        print(f"Created asset folder: {asset_dir}")
     print("Next: research the project, replace all TODO markers, then run the validator.")
     return 0
 

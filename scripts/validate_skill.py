@@ -36,6 +36,7 @@ TEMPLATE_PLACEHOLDERS = [
     "{{YEAR}}",
     "{{TYPE}}",
     "{{DATE}}",
+    "{{IMAGE_STORAGE}}",
 ]
 
 REQUIRED_TEMPLATE_IDS = [
