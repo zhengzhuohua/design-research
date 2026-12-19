@@ -12,18 +12,13 @@ Use a single self-contained HTML file with inline CSS and no required JavaScript
 - a return link to the parent resource directory;
 - previous/next project navigation when used in a directory;
 - print-friendly rules;
-- relative asset paths.
+- remote `http(s)://` image URLs only; no local image asset folder.
 
 Recommended file structure:
 
 ```text
 projects/
-|-- project-slug.html
-`-- assets/
-    `-- project-slug/
-        |-- diagram-01.jpg
-        |-- section.jpg
-        `-- photo-01.jpg
+`-- project-slug.html
 ```
 
 ## 2. Required Sections
@@ -56,7 +51,7 @@ Each major research stage should include at least one of:
 
 Treat "at least one" as a floor, not a target. Section `03` (Concept and form) and section `06` (Performance) are the most visually dependent stages — a reader cannot evaluate an envelope concept or a built/post-occupancy claim from prose alone. Aim for two or more sourced images in each of these two sections whenever the research turned up that many; a single hero image for the whole page is not enough visual evidence for a multi-claim dossier. When a stage genuinely has only one sourceable image, say so rather than padding with a repeat or an unrelated shot.
 
-Do not let a long page become text-only. Prefer **hotlinked images** (`<img src="https://...">` pointing straight at the official/public source, e.g. the architect's own gallery, a professional media outlet, or a correctly credited Wikimedia Commons file) over downloading and hosting a local copy: a hotlink keeps the page small, always points back to its real source, and is the default unless the user asks for a local copy or the source is unstable. Place at least one image near every major claim it supports — not only in the hero — so a reader builds a mental image alongside the text instead of reading a wall of prose and checking a gallery separately afterward. Keep the same caption/credit/source-link discipline as a downloaded image (see Evidence and Drawings rules in `evidence-policy.md`).
+Do not let a long page become text-only. Every image must be a **remote image URL** (`<img src="https://...">`) pointing at an official/public source, e.g. the architect's own gallery, a professional media outlet, or a correctly credited Wikimedia Commons file. Do not download images into a local `assets/` folder and do not embed image binaries. If a source is unstable, find another traceable remote source or record the missing visual evidence. Place at least one image near every major claim it supports — not only in the hero — so a reader builds a mental image alongside the text instead of reading a wall of prose and checking a gallery separately afterward. Keep the caption/credit/source-link discipline for every image (see Evidence and Drawings rules in `evidence-policy.md`).
 
 ### Massing sequence — conditional, original artifacts only
 

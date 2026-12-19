@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.8 — 2026-12-19
+
+- Changed the visual-evidence policy to remote-only: every project-page image must use a traceable `http(s)://` official/public URL; local image copies under `assets/<project-slug>/` and embedded image binaries are no longer part of the deliverable.
+- Updated the HTML blueprint, template, and scaffold script so new project pages do not create or reference a local image asset folder.
+- Tightened `validate_project_page.py` to reject local or embedded images and count remote visual-evidence images instead.
+- Made `validate_skill.py` ignore macOS AppleDouble `._*.py` metadata files so validation does not mistake them for Python sources.
+
 ## 0.4.7 — 2026-12-19
 
 - Codified duplicate-aware directory additions in `SKILL.md`: projects are checked globally by canonical URL and valid name before writing, static cards retain or derive official-URL aliases, firms match by normalized name, known aliases/domains, and official website hostname, and new projects append to existing static or dynamic sections unless both project and firm are new.

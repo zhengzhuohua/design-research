@@ -23,7 +23,7 @@ def slugify(value: str) -> str:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Create a project HTML page and asset folder."
+        description="Create a project HTML page."
     )
     parser.add_argument("--title", required=True, help="Project title")
     parser.add_argument("--firm", required=True, help="Architecture firm")
@@ -64,8 +64,6 @@ def main() -> int:
 
     output_dir.mkdir(parents=True, exist_ok=True)
     page_path = output_dir / f"{slug}.html"
-    asset_dir = output_dir / "assets" / slug
-    asset_dir.mkdir(parents=True, exist_ok=True)
 
     if page_path.exists() and not args.overwrite:
         print(f"Page already exists: {page_path}", file=sys.stderr)
@@ -80,7 +78,6 @@ def main() -> int:
         "YEAR": html.escape(args.year),
         "TYPE": html.escape(args.project_type),
         "SLUG": html.escape(slug),
-        "ASSET_DIR": html.escape(f"assets/{slug}"),
         "DATE": html.escape(args.date),
     }
 
@@ -98,7 +95,6 @@ def main() -> int:
     page_path.write_text(template, encoding="utf-8")
 
     print(f"Created page: {page_path}")
-    print(f"Created asset folder: {asset_dir}")
     print("Next: research the project, replace all TODO markers, then run the validator.")
     return 0
 

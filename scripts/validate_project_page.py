@@ -80,6 +80,11 @@ def is_external(value: str) -> bool:
     return parsed.scheme in {"http", "https", "mailto", "tel", "data"}
 
 
+def is_remote_image(value: str) -> bool:
+    parsed = urlparse(value)
+    return parsed.scheme in {"http", "https"} and bool(parsed.netloc)
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Validate a project HTML page.")
     parser.add_argument("page", help="Path to the HTML file")
@@ -142,7 +147,7 @@ def main() -> int:
             else:
                 errors.append(f"Broken local link: {href}")
 
-    local_images = 0
+    remote_images = 0
     for image in parser.images:
         src = image["src"]
         if not src:
@@ -152,17 +157,14 @@ def main() -> int:
             errors.append(f"Image missing alt text: {src}")
         if not image["has_caption"]:
             errors.append(f"Image is not inside a figure with figcaption: {src}")
-        if is_external(src):
-            warnings.append(f"Remote image used; prefer a local sourced copy: {src}")
+        if not is_remote_image(src):
+            errors.append(f"Image must use an http/https remote URL: {src}")
             continue
-        local_images += 1
-        target = (page_path.parent / src).resolve()
-        if not target.exists():
-            errors.append(f"Broken local image: {src}")
+        remote_images += 1
 
-    if not args.allow_placeholders and local_images < 3:
+    if not args.allow_placeholders and remote_images < 3:
         errors.append(
-            f"Expected at least 3 local visual-evidence images, found {local_images}"
+            f"Expected at least 3 remote visual-evidence images, found {remote_images}"
         )
 
     source_ids = [identifier for identifier in parser.ids if identifier.startswith("src-")]
@@ -182,7 +184,7 @@ def main() -> int:
 
     print("VALIDATION PASSED")
     print(f"- Sections: {len(REQUIRED_SECTIONS)}")
-    print(f"- Local images: {local_images}")
+    print(f"- Remote images: {remote_images}")
     print(f"- Sources: {len(source_ids)}")
     if warnings:
         for warning in warnings:

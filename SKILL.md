@@ -2,7 +2,7 @@
 name: design-research
 description: A model-independent protocol for researching an architecture project from brief and constraints through design development, construction, and post-occupancy evidence, then producing a visual HTML dossier that separates sourced evidence from critical commentary and human design decisions. Use for project pages, case studies, design-method analysis, and architectural theory; not for simple architecture trivia or one-off image searches.
 metadata:
-  version: "0.4.7"
+  version: "0.4.8"
   short-description: Model-independent, evidence-based HTML dossiers for learning architectural design
 ---
 
@@ -36,7 +36,7 @@ Produce four verifiable result groups:
 
 1. **Project dossier** — a project HTML page following the `00–11` research sequence, with critical reading and evidence-backed teaching cards (up to six; fewer are correct when the evidence does not support more).
 2. **Evidence register** — a numbered source ledger plus an uncertainty/evidence-gap register that records language, dates, access method, competing figures, and claim status.
-3. **Traceable visual record** — drawings, photographs, captions, credits, and source links that distinguish remote evidence from any locally saved copy.
+3. **Traceable visual record** — drawings, photographs, captions, credits, and source links using remote official/public image URLs; project pages do not carry local image copies.
 4. **Human-review brief** — cited commentary and candidate actions with trade-offs, falsification conditions, unresolved risks, and validation results for links, images, anchors, required sections, status, and placeholders. The brief is for human deliberation, not an AI approval.
 
 ## Core Research Sequence
@@ -96,9 +96,9 @@ Read [references/design-theory-glossary.md](references/design-theory-glossary.md
 Architecture project pages must show drawings and built evidence, not only explanatory prose.
 
 - Prefer official project galleries for concept diagrams, sections, plans, and construction photos.
-- Default to linking images directly from an official or public source (`<img src="https://...">`) so the source remains traceable and the dossier stays small. Download and host a local copy under `assets/<project-slug>/` only when the user needs offline use, the source is unstable, or a stable local copy is otherwise justified.
+- Every project-page image must use a direct, traceable `http(s)://` URL from an official or public source (`<img src="https://...">`). Do not download images into `assets/<project-slug>/` or embed image binaries in the page. If a source is unstable, choose another traceable official/public URL or record the visual-evidence gap; do not silently localize it.
 - Place at least one image near every major claim it illustrates, not only in the hero, so the reader builds a visual counterpart to the text as they read instead of hunting a separate gallery afterward.
-- Keep each image with its source page, caption, and copyright/credit note, whether the image is remote or local.
+- Keep each image with its source page, caption, and copyright/credit note. Existing pages with local image copies must be migrated to verified remote URLs; remove the local copies only after the replacement links are checked.
 - Use original sketches, process diagrams, sections, and plans only when the project team has genuinely published them. Preserve their original order and attribution; never use a redraw in their place.
 - If the original process material does not exist publicly, show official built photographs or other verified evidence and describe only what they document. Do not fabricate a diagram sequence to make the page look methodologically complete.
 - Do not use unsourced images, remove watermarks, or imply authorship of third-party drawings.
@@ -136,7 +136,7 @@ When the project belongs to a resource directory, or when the user supplies only
 1. **Define the project and output path.** Confirm the project title, firm, location, year, project type, output folder, current research status, and whether the page belongs to an existing directory.
 2. **Collect sources before drafting.** Build a source ledger and identify missing evidence, access restrictions, and conflicting versions.
 3. **Map documented decisions and evidence gaps.** Draft the six-question matrix before writing; mark each claimed link as stated intent, documented outcome, or analyst inference, and list process stages that no public source records.
-4. **Select visual evidence.** Gather official diagrams, sections, plans, and photographs only where they exist. Prefer traceable remote source links; save under `assets/<project-slug>/` only for an explicit offline/stability need. If only built imagery exists, select it without inventing missing process drawings.
+4. **Select visual evidence.** Gather official diagrams, sections, plans, and photographs only where they exist. Use traceable remote official/public URLs for every image; do not create a local image asset folder. If a source is unstable, replace it with another verified remote source or record the missing evidence. If only built imagery exists, select it without inventing missing process drawings.
 5. **Scaffold from the canonical structure.** Use [assets/project-template.html](assets/project-template.html) or run `scripts/new_project.py`; the case-independent section contract is [references/dossier-architecture.md](references/dossier-architecture.md). Do not open another project's finished HTML to recover layout or structure. If a reusable block is missing, add it to the template and blueprint first, then use it here.
 6. **Write and fill the page.** Keep the research sequence, cite claims, replace every placeholder with project-specific evidence, and preserve an explicit status until a person has reviewed the page.
 7. **Add critical reading and teaching material.** Name the theoretical position, distinguish cited voices from this dossier's reading, and write up to six evidence-backed teaching cards with self-check and falsification conditions. Do not pad the set or attribute analyst synthesis to the original team.

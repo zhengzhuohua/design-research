@@ -131,6 +131,8 @@ def main() -> int:
 
     scripts_dir = root / "scripts"
     for script in sorted(scripts_dir.glob("*.py")):
+        if script.name.startswith("._"):
+            continue
         try:
             py_compile.compile(str(script), doraise=True)
         except py_compile.PyCompileError as exc:
